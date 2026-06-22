@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EduGuide AI Chatbot</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 50px;
+        }
+        #chatbox {
+            width: 500px;
+            border: 1px solid #ccc;
+            padding: 20px;
+        }
+        input {
+            width: 70%;
+            padding: 10px;
+        }
+        button {
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>EduGuide AI Chatbot</h2>
+
+<div id="chatbox">
+    <div id="messages"></div>
+    <br>
+    <input type="text" id="userInput" placeholder="Ask something...">
+    <button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+function sendMessage() {
+    let input = document.getElementById("userInput").value.toLowerCase();
+    let response = "";
+
+    if(input.includes("study")) {
+        response = "Use NPTEL, SWAYAM, GeeksforGeeks and W3Schools.";
+    }
+    else if(input.includes("career")) {
+        response = "You can become a Software Developer, Data Analyst or Web Developer.";
+    }
+    else if(input.includes("python")) {
+        response = "Python is widely used for AI, ML and Data Science.";
+    }
+    else if(input.includes("exam")) {
+        response = "Practice previous papers and revise daily.";
+    }
+    else {
+        response = "Sorry, I don't understand. Try asking about study, career, python or exam.";
+    }
+
+    document.getElementById("messages").innerHTML +=
+        "<p><b>You:</b> " + input + "</p>" +
+        "<p><b>Bot:</b> " + response + "</p>";
+
+    document.getElementById("userInput").value = "";
+}
+</script>
+
+</body>
+</html>
